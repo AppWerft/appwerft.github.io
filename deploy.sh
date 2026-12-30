@@ -1,4 +1,4 @@
-```bash
+bash
 #!/bin/bash
 
 set -euo pipefail
@@ -32,4 +32,3 @@ rsync -avz \
     "$REMOTE:$REMOTE_DIR"
 
 echo "=== Deployment abgeschlossen ==="
-```
