@@ -5,7 +5,7 @@ set -euo pipefail
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 SOURCE="$PROJECT/httpdocs/"
 REMOTE="netcup"
-REMOTE_DIR="rainer.familientagebuch.de/htdocs/"
+REMOTE_DIR="rainer.familientagebuch.de/httpdocs/"
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 
 # GitHub
