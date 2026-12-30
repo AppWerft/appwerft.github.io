@@ -11,6 +11,8 @@ PROJECT="$(cd "$(dirname "$0")" && pwd)"
 # GitHub
 BRANCH="main"
 
+python3 build.py
+
 # Netcup
     
 cd "$PROJECT"
