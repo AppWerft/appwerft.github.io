@@ -4,7 +4,7 @@ set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 SOURCE="$PROJECT/httpdocs/"
-REMOTE="netcup-roman"
+REMOTE="hosting235134@202.61.233.246"
 REMOTE_DIR="rainer.familientagebuch.de/htdocs/"
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 
