@@ -1,0 +1,35 @@
+```bash
+#!/bin/bash
+
+set -euo pipefail
+
+PROJECT="$(cd "$(dirname "$0")" && pwd)"
+SOURCE="$PROJECT/httpdocs/"
+REMOTE="netcup"
+REMOTE_DIR="rainer.familientagebuch.de/htdocs/"
+PROJECT="$(cd "$(dirname "$0")" && pwd)"
+
+# GitHub
+BRANCH="main"
+
+# Netcup
+    
+cd "$PROJECT"
+
+echo "=== GitHub Deployment ==="
+
+git add .
+git commit -m "Update Roman" || true
+git push origin "$BRANCH"
+
+echo "=== Netcup Deployment ==="
+
+rsync -avz \
+    --exclude='.git/' \
+    --exclude='deploy.sh' \
+    --exclude='.DS_Store' \
+    "$PROJECT/" \
+    "$REMOTE:$REMOTE_DIR"
+
+echo "=== Deployment abgeschlossen ==="
+```
