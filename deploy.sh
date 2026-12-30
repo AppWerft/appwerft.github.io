@@ -4,7 +4,7 @@ set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 SOURCE="$PROJECT/httpdocs/"
-REMOTE="netcup"
+REMOTE="netcup  "
 REMOTE_DIR="rainer.familientagebuch.de/htdocs/"
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 
@@ -22,13 +22,14 @@ git commit -m "Update Roman" || true
 git push origin "$BRANCH"
 
 echo "=== Netcup Deployment ==="
+tar -czf /tmp/roman-deploy.tar.gz \
+    -C "$PROJECT/httpdocs" .
 
+scp -q /tmp/roman-deploy.tar.gz "$REMOTE:/tmp/roman-deploy.tar.gz"
 
-ssh "$REMOTE" "mkdir -p '$REMOTE_DIR'"
+ssh "$REMOTE" \
+    "mkdir -p '$REMOTE_DIR' && tar -xzf /tmp/roman-deploy.tar.gz -C '$REMOTE_DIR' && rm /tmp/roman-deploy.tar.gz"
 
-scp -r "$SOURCE".* "$REMOTE:$REMOTE_DIR" 2>/dev/null || true
-scp -r "$SOURCE"* "$REMOTE:$REMOTE_DIR"
-
-echo "=== Deployment abgeschlossen ==="
+rm /tmp/roman-deploy.tar.gz
 
 echo "=== Deployment abgeschlossen ==="
