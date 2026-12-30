@@ -23,11 +23,12 @@ git push origin "$BRANCH"
 
 echo "=== Netcup Deployment ==="
 
-rsync -avz \
-    --exclude='.git/' \
-    --exclude='deploy.sh' \
-    --exclude='.DS_Store' \
-    "$PROJECT/" \
-    "$REMOTE:$REMOTE_DIR"
+
+ssh "$REMOTE" "mkdir -p '$REMOTE_DIR'"
+
+scp -r "$SOURCE".* "$REMOTE:$REMOTE_DIR" 2>/dev/null || true
+scp -r "$SOURCE"* "$REMOTE:$REMOTE_DIR"
+
+echo "=== Deployment abgeschlossen ==="
 
 echo "=== Deployment abgeschlossen ==="
